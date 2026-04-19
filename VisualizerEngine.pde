@@ -61,7 +61,7 @@ void keyPressed() {
       rendering = true;
     } else { print("Audio not loaded"); }
   }
-  if(key == 's') {
+  if(key == 's') { //Debugging. Kan bruges til illustrationer i rapport.
     saveFrame("Screenshot from Processing.jpg");
   }
 }

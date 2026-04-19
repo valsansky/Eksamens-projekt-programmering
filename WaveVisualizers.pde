@@ -1,6 +1,9 @@
 /*
 WAVE VISUALIZERS:
-    brickVisualizer
+    brickVisualizer(t, scaling, width, start color, end color)
+    lineVisualizer(t,  scaling, width, stroke width)
+    circleVisualizer(t, scaling, type)
+      //type "a", "b" or "c"
 */
 
 void brickVisualizer(int t, int scaling, int w, color startcolor, color endcolor) { //Start parametre sendes med
