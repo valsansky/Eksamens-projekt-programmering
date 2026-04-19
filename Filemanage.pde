@@ -1,4 +1,3 @@
-
 void clearFramesFolder(String folderPath) {
   File folder = new File(folderPath);
   if (!folder.exists()) return;
@@ -14,8 +13,8 @@ void clearFramesFolder(String folderPath) {
 }
 
 void clearAmplitudesFile() {
-  File f = new File(sketchPath("amplitudes.csv"));
-  if (f.exists()) {
-    f.delete();
+  File f = new File(sketchPath("amplitudes.csv")); //Fil defineres
+  if (f.exists()) { //Tjekker om filen eksisterer før den slettes. 
+    f.delete(); //Fil slettes
   }
 }
