@@ -4,34 +4,53 @@ WAVE VISUALIZERS:
     lineVisualizer(t,  scaling, width, stroke width)
     circleVisualizer(t, scaling, type)
       //type "a", "b" or "c"
+    ribbonVisualizer(t, scaling, thickness, start color, end color);
+    radialWaveVisualizer(t, scaling, points, start color, end color);
+    shardWaveVisualizer(t, scaling, spacing, start color, end color);
+
+
+
+    ribbonVisualizer(t, 180, 4, #78D9FF, #FFFFFF);
+    radialWaveVisualizer(t, 140, 80, #FF4FA3, #FFE066);
+    shardWaveVisualizer(t, 160, 12, #36D1B4, #061A22);
+
+      
+    bgPerlin(t, bgStartColor, bgEndColor, int pixelW);
+    bgCenter(t, bgStartColor, bgEndColor);
+    bgFlowingLines(t, bgStartColor, bgEndColor, reactsToSound, seed, scale);
+    bgRadialRings(t, bgStartColor, bgEndColor, reactsToSound, seed, scale);
+    bgKaleidoscope(t, bgStartColor, bgEndColor, reactsToSound, seed, scale);
+    bgOrbitStorm(t, bgStartColor, bgEndColor, reactsToSound, seed, scale);
+    bgGlitchField(t, bgStartColor, bgEndColor, reactsToSound, seed, scale);
 */ 
 
 void drawAnimation(int t) {
-  bgPerlin(t, rgb(112, 236, 255),rgb(186, 163, 255),25); //Baggrund
+  /*background(51,39,54);
   
-  stroke(0); strokeWeight(1); //Stilisering af cirkel visualisering i midten
-  circleVisualizer(t,80,"a"); //Inderste cirkel i visualisering
-  circleVisualizer(t,100,"b"); //Yderste cirkel i visualisering
-
-  brickVisualizer(t,100,10,rgb(223, 255, 251),rgb(80, 93, 96)); //Primær visualisering af lydbølge
-
-  textSize(42); textAlign(CENTER,CENTER); fill(255); //Stilisering af tekst
-  text("En sang...",width/2,height*0.8); //Tekst
+  int weight = 5;
+  strokeWeight(weight); 
+  for(int i = 0; i < 100; i++){
+    stroke(0,0,0,255-i*2);
+    line(0, height/2+i*weight, width, height/2+i*weight);
+    line(0, height/2-i*weight, width, height/2-i*weight);
+  }*/
   
-  /* RASMUS:
-  bgPerlin(t, rgb(255,0,0), rgb(0,255,0), 40);
+  color bgStartColor = #78d9ff;
+  color bgEndColor = #FFFFFF;
+  bgKaleidoscope(t, #161515, #333333, false, 10124, 2);
+  bgKaleidoscope(t, #889eff, #000000, false, 50, 2);
+  bgKaleidoscope(t, #889eff, #000000, false, 1120, 2);
+  bgKaleidoscope(t, bgStartColor, bgEndColor, false, 20, 1);
+  bgKaleidoscope(t, bgStartColor, bgEndColor, false, 100, 0.5);
+  bgKaleidoscope(t, #000000, #000000, false, 1000, 0.4);
+  //bgGlitchField(t, bgStartColor, bgEndColor, false, backgroundSeed + 11, 1.0);
+  //bgGlitchField(t, #000000, #FFFFFF, false, backgroundSeed + 29, 0.55);
+  //bgGlitchField(t, #2200ff, #45b4a9, false, backgroundSeed + 50, 2);
+  gradient("reel", #000000);
+  brickVisualizer(t, 60, 8, #313339, #5e719a);
+  //shardWaveVisualizer(t, 80, 12, #111212, #061A22);
+  
+  //image(img,0,height/2-width/2,width,width);
 
-  rect(100,100,300,300);
-  lineVisualizer(t,50, 3,3);
-  */
-  /*KRISTOFFER:
-  bgPerlin(t,rgb(0,0,0), rgb(100,200,0), 4);
-  brickVisualizer(t, 1000, 50, rgb(255,255,255), rgb(100,100,100));
-  brickVisualizer(t, 200, 25, rgb(75, 140, 75), rgb(255, 129, 129));
-  circleVisualizer(t, 150, "a");
-  circleVisualizer(t, 25, "b");
-  circleVisualizer(t, 400, "c");
-  lineVisualizer(t, 70, 10, 10);
-  text("Mange bølger", 50, 100);
-  */
-} 
+  //brickVisualizer(t, 50, 4, #B0FFF4, #5dc999);
+} //222, 169, 250

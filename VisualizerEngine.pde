@@ -6,9 +6,10 @@ int totalFrames = 0;
 int currentFrame = 0;
 boolean rendering = false;
 
-String audioPath = "C:/Users/valde/Desktop/Programmering/.PROCESSING/Eksamensprojekt/VisualizerEngine/beat.wav";
+//String audioPath/* = "C:/Users/valde/Desktop/Programmering/.PROCESSING/Eksamensprojekt/VisualizerEngine/beat.wav"*/;
+String audioPath;
 
-SoundFile beat;
+//SoundFile beat;
 
 String format = "reel";
 
@@ -17,10 +18,19 @@ void settings() {
     size(1060/2, 1920/2, P2D);
   } else if (format.equals("post")) {
     size(1060, 1060, P2D);
+  } else if (format.equals("video")) {
+    size(1920, 1060, P2D);
   }
 }
 
+PImage img;
+int backgroundSeed = 0;
+
 void setup() {
+  backgroundSeed = int(random(1000000));
+  img = loadImage("image.jpg");
+  
+  audioPath = sketchPath("beat.wav");
   frameRate(FPS);
 
   if(audioPath == null) { initAudio(true); }
@@ -48,7 +58,7 @@ void keyPressed() {
     if(totalFrames != 0) {
       //ca. 8 frames pr sek
       clearFramesFolder(
-        "C:/Users/valde/Desktop/Programmering/.PROCESSING/Beat_visualizer/VisualizerEngine/frames"
+        sketchPath("frames")
       );
       
       int ETA = totalFrames/8;
@@ -78,14 +88,15 @@ void audioSelected(File selection) {
 void initAudio(boolean newFile) {
   if(newFile) clearAmplitudesFile(); //Fjern gamle amplituder
   
-  beat = new SoundFile(this, audioPath); //Lav en lydfil på baggrund af den uploadede lydfils foldersti
+  //beat = new SoundFile(this, audioPath); //Lav en lydfil på baggrund af den uploadede lydfils foldersti
+  
   
   //Python script køres for at analysere lyden:
         String outputFile = sketchPath("amplitudes.csv");
 
         if(newFile) {
           String[] cmd = {
-            "python",
+            "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
             sketchPath("analyze_audio.py"),
             audioPath,
             str(FPS),
@@ -99,7 +110,7 @@ void initAudio(boolean newFile) {
           delay(50);
         }
   //Python skaber en fil amplitudes.csv der indeholder lydfilens amplitude punkter.
-  
+ 
   loadAmplitudes(outputFile); //Skaber et array med punkterne fra .csv filen
   totalFrames = amplitudes.length; //totalFrames defineres.
 }
@@ -134,18 +145,17 @@ void render() {
 
 void finishRender() {
   println("Encoding video..."); //Konsol/debugging
-
+  
   //Herunder ses den kommando der skal køres i cmd. Størrelserne er som beskrevet i afsnit om FFmpeg.
   String[] cmd = {
-    "ffmpeg",
+    "/opt/homebrew/bin/ffmpeg",
     "-y",
     "-r", str(FPS),
-    "-i", "C:/Users/valde/Desktop/Programmering/.PROCESSING/Eksamensprojekt/VisualizerEngine/frames/%05d.jpg",
+    "-i", sketchPath("frames/%05d.jpg"),
     "-i", audioPath,
-    "C:/Users/valde/Desktop/final_video.mp4"
+    sketchPath("final_video.mp4")
   };
 
   exec(cmd); //Kommando køres
   exit(); //Afslut programmet.
-}
-
+}///opt/homebrew/bin/ffmpeg -y -r 48 -i /Users/valdemarskytte/Documents/Processing/VisualizerEngine/frames/%05d.jpg -i 
